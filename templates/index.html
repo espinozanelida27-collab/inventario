@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-card">
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h2 class="text-white mb-0">
+                    <i class="fas fa-clipboard-list"></i> Listado de Productos
+                </h2>
+                <p class="text-white-50 mt-2">Gestión completa de tu inventario</p>
+            </div>
+            
+            <div class="p-4">
+                <div class="d-flex justify-content-end mb-4">
+                    <a href="{{ url_for('registrar_form') }}" class="btn btn-custom-success">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-hashtag"></i> ID</th>
+                                <th><i class="fas fa-tag"></i> Nombre</th>
+                                <th><i class="fas fa-folder"></i> Categoría</th>
+                                <th><i class="fas fa-dollar-sign"></i> Precio</th>
+                                <th><i class="fas fa-boxes"></i> Stock</th>
+                                <th><i class="fas fa-cogs"></i> Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in productos %}
+                            <tr>
+                                <td><strong>#{{ producto.id }}</strong></td>
+                                <td>{{ producto.nombre }}</td>
+                                <td><span class="badge bg-secondary">{{ producto.categoria }}</span></td>
+                                <td><strong>${{ "%.2f"|format(producto.precio) }}</strong></td>
+                                <td>
+                                    {% if producto.stock <= 5 %}
+                                        <span class="badge badge-low">{{ producto.stock }} unidades</span>
+                                    {% elif producto.stock <= 10 %}
+                                        <span class="badge badge-medium">{{ producto.stock }} unidades</span>
+                                    {% else %}
+                                        <span class="badge badge-high">{{ producto.stock }} unidades</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('editar_form', id=producto.id) }}" class="btn btn-sm btn-custom-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_producto', id=producto.id) }}" class="btn btn-sm btn-custom-danger"
+                                       onclick="return confirm('¿Eliminar este producto?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
